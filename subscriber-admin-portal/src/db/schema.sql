@@ -1,0 +1,8 @@
+CREATE TABLE subscriber (
+    id INT(10) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(64) NOT NULL,
+    domain VARCHAR(64) NOT NULL,
+    password VARCHAR(64) NOT NULL,
+    ha1 VARCHAR(128) NOT NULL,
+    ha1b VARCHAR(128) NOT NULL
+);

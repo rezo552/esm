@@ -1,0 +1,18 @@
+<form action="/subscribers/edit/<%= subscriber.id %>" method="POST">
+    <div>
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" value="<%= subscriber.username %>" required>
+    </div>
+    <div>
+        <label for="domain">Domain:</label>
+        <input type="text" id="domain" name="domain" value="<%= subscriber.domain %>" required>
+    </div>
+    <div>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" value="<%= subscriber.password %>" required>
+    </div>
+    <div>
+        <button type="submit">Update Subscriber</button>
+    </div>
+</form>
+<a href="/subscribers">Back to Subscriber List</a>

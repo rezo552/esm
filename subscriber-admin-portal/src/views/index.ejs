@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Subscriber Admin Portal</title>
+</head>
+<body>
+    <header>
+        <h1>Subscriber Admin Portal</h1>
+        <nav>
+            <a href="/subscribers/add">Add Subscriber</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Subscriber List</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Domain</th>
+                    <th>Password</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% subscribers.forEach(function(subscriber) { %>
+                    <tr>
+                        <td><%= subscriber.username %></td>
+                        <td><%= subscriber.domain %></td>
+                        <td><%= subscriber.password %></td>
+                        <td>
+                            <a href="/subscribers/edit/<%= subscriber.id %>">Edit</a>
+                            <form action="/subscribers/delete/<%= subscriber.id %>" method="POST" style="display:inline;">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>
